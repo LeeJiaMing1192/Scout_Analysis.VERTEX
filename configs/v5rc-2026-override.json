@@ -1,0 +1,355 @@
+{
+  "id": "v5rc-2026-override",
+  "version": 4,
+  "program": "V5RC",
+  "season": "2026–27",
+  "game": "Override",
+  "robotevents": {
+    "programId": 1
+  },
+  "alliance": {
+    "colors": [
+      "red",
+      "blue"
+    ],
+    "robotsPerAlliance": 2,
+    "fieldMap": {
+      "image": "img/override-field.jpg",
+      "source": "Top-down render of the Override field (override_field_3d/preview_top.png), cropped"
+    }
+  },
+  "notes": "Point values: 5 per alliance-colour Pin scored in a Goal, 10 per yellow Pin in a Goal whose Quadrant's Toggle your alliance owns, 8 per robot ending in the Midfield, 12 Autonomous Bonus. Points come only from the pin colours scouts type in Auto and Driver (\"Pins scored, by colour\"): yellow Pins are counted at 10, as if the alliance owns that Toggle. The goal counters (where pins went) and the stack counters score nothing. The Autonomous Bonus and Win Point belong to the whole alliance, so they are recorded but never added to one robot's estimate. Check the current manual before an event and edit this file if a value changed (then bump \"version\").",
+  "teamColumns": [
+    {
+      "key": "yellow",
+      "label": "Yellow",
+      "title": "Yellow pins a match",
+      "fields": [
+        "auto.yellowPins",
+        "driver.yellowPins"
+      ],
+      "hint": "Yellow pins scored per match, Auto and Driver together, from what scouts typed. — means nobody typed it."
+    }
+  ],
+  "sections": [
+    {
+      "id": "pre",
+      "label": "Setup",
+      "title": "Setup",
+      "fields": [
+        {
+          "id": "scout",
+          "type": "text",
+          "label": "Scout",
+          "role": "scoutName",
+          "required": true,
+          "hidden": true
+        },
+        {
+          "id": "level",
+          "type": "choice",
+          "label": "Match type",
+          "role": "matchLevel",
+          "required": true,
+          "width": "half",
+          "options": [
+            {
+              "value": "qual",
+              "label": "Qualification"
+            },
+            {
+              "value": "elim",
+              "label": "Elimination"
+            }
+          ]
+        },
+        {
+          "id": "match",
+          "type": "number",
+          "label": "Match number",
+          "role": "matchNumber",
+          "required": true,
+          "min": 1,
+          "max": 999
+        },
+        {
+          "id": "team",
+          "type": "team",
+          "label": "Team",
+          "role": "teamNumber",
+          "required": true,
+          "width": "full",
+          "hint": "From the schedule, or the number on the robot (like 1234A)"
+        },
+        {
+          "id": "position",
+          "type": "position",
+          "label": "Alliance",
+          "role": "alliancePosition",
+          "required": true,
+          "hint": "Red 1 and Red 2 are just the order on the schedule"
+        },
+        {
+          "id": "start",
+          "type": "quadrant",
+          "label": "Starting position",
+          "hint": "Tap the triangle of the field (between the white tape lines) the robot starts in"
+        },
+        {
+          "id": "noShow",
+          "type": "toggle",
+          "label": "Robot didn’t show up",
+          "role": "noShow"
+        }
+      ]
+    },
+    {
+      "id": "auto",
+      "label": "Auto",
+      "title": "Autonomous",
+      "durationSec": 15,
+      "fields": [
+        {
+          "id": "allianceGoal",
+          "type": "counter",
+          "label": "Pins scored in the alliance goal",
+          "hint": "Where pins went. Points come from the colours below"
+        },
+        {
+          "id": "neutralGoal",
+          "type": "counter",
+          "label": "Pins scored in a neutral goal"
+        },
+        {
+          "id": "colourPins",
+          "type": "number",
+          "label": "Alliance-colour pins",
+          "group": "Pins scored, by colour",
+          "color": "alliance",
+          "points": 5,
+          "min": 0,
+          "max": 99
+        },
+        {
+          "id": "yellowPins",
+          "type": "number",
+          "label": "Yellow pins",
+          "group": "Pins scored, by colour",
+          "color": "yellow",
+          "points": 10,
+          "min": 0,
+          "max": 99,
+          "hint": "if your alliance owns that Toggle"
+        },
+        {
+          "id": "pickups",
+          "type": "counter",
+          "label": "Pins and cups picked up"
+        },
+        {
+          "id": "wallPickups",
+          "type": "counter",
+          "label": "Pins and cups picked up near the wall"
+        },
+        {
+          "id": "toggle",
+          "type": "toggle",
+          "label": "Set a Toggle to your colour"
+        },
+        {
+          "id": "bonus",
+          "type": "choice",
+          "label": "Autonomous Bonus (alliance)",
+          "hint": "Not added to this robot’s estimate",
+          "options": [
+            {
+              "value": "won",
+              "label": "Won"
+            },
+            {
+              "value": "tied",
+              "label": "Tied"
+            },
+            {
+              "value": "lost",
+              "label": "Lost"
+            }
+          ]
+        },
+        {
+          "id": "awp",
+          "type": "toggle",
+          "label": "Did its part of the Autonomous Win Point",
+          "hint": "A ranking point, not match points"
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "label": "Auto notes",
+          "hint": "Its route, which Goals, anything odd."
+        }
+      ]
+    },
+    {
+      "id": "driver",
+      "label": "Driver",
+      "title": "Driver control",
+      "durationSec": 105,
+      "fields": [
+        {
+          "id": "allianceStacks",
+          "type": "counter",
+          "label": "Pin/cup stacks into the alliance goal",
+          "hint": "Stacks score no points by themselves"
+        },
+        {
+          "id": "neutralStacks",
+          "type": "counter",
+          "label": "Pin/cup stacks into a neutral goal"
+        },
+        {
+          "id": "colourPins",
+          "type": "number",
+          "label": "Alliance-colour pins",
+          "group": "Pins scored, by colour",
+          "color": "alliance",
+          "points": 5,
+          "min": 0,
+          "max": 99
+        },
+        {
+          "id": "yellowPins",
+          "type": "number",
+          "label": "Yellow pins",
+          "group": "Pins scored, by colour",
+          "color": "yellow",
+          "points": 10,
+          "min": 0,
+          "max": 99,
+          "hint": "if your alliance owns that Toggle"
+        },
+        {
+          "id": "toggles",
+          "type": "counter",
+          "label": "Toggles set to your colour"
+        },
+        {
+          "id": "defense",
+          "type": "choice",
+          "label": "Played defense",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "some",
+              "label": "Some"
+            },
+            {
+              "value": "heavy",
+              "label": "A lot"
+            }
+          ]
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "label": "Driver notes",
+          "hint": "How it scores, how fast it cycles, anything odd."
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "label": "End of match",
+      "shortLabel": "End",
+      "title": "End of match",
+      "showWith": "driver",
+      "note": "The last 10 seconds of Driver control.",
+      "fields": [
+        {
+          "id": "midfield",
+          "type": "toggle",
+          "label": "Ended in the Midfield",
+          "points": 8,
+          "hint": "Any part of the robot inside the Midfield when time runs out"
+        }
+      ]
+    },
+    {
+      "id": "post",
+      "label": "After",
+      "title": "After the match",
+      "fields": [
+        {
+          "id": "driverSkill",
+          "type": "rating",
+          "label": "Driver skill",
+          "min": 1,
+          "max": 4,
+          "labels": [
+            "Weak",
+            "OK",
+            "Good",
+            "Great"
+          ]
+        },
+        {
+          "id": "broke",
+          "type": "toggle",
+          "label": "Tipped, broke or stopped moving"
+        },
+        {
+          "id": "violation",
+          "type": "choice",
+          "label": "Violations",
+          "options": [
+            {
+              "value": "none",
+              "label": "None"
+            },
+            {
+              "value": "minor",
+              "label": "Minor"
+            },
+            {
+              "value": "major",
+              "label": "Major",
+              "color": "yellow"
+            },
+            {
+              "value": "dq",
+              "label": "DQ",
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "id": "redScore",
+          "type": "number",
+          "label": "Red final score",
+          "role": "redScore",
+          "width": "half",
+          "min": 0,
+          "max": 999,
+          "hint": "Off the field screen"
+        },
+        {
+          "id": "blueScore",
+          "type": "number",
+          "label": "Blue final score",
+          "role": "blueScore",
+          "width": "half",
+          "min": 0,
+          "max": 999
+        },
+        {
+          "id": "notes",
+          "type": "notes",
+          "label": "Notes"
+        }
+      ]
+    }
+  ]
+}

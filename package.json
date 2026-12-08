@@ -1,0 +1,13 @@
+{
+  "name": "vertex-scout",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Offline-first match scouting for VEX V5 robotics teams",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs --mock",
+    "start": "node dev-server.mjs",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "engines": { "node": ">=20" }
+}
